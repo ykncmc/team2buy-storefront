@@ -556,17 +556,18 @@ export default function App() {
     setIsJoinSuccessOpen(true);
   };
 
-  const handleShareLink = (product) => {
+  const handleShareLink = (product: any) => {
+    const shareUrl = `${window.location.origin}/?deal=${product.id}`;
     if (navigator.share) {
       navigator
         .share({
           title: `Join team deal: ${product.name}`,
           text: `Unlock ${product.discountPercent}% OFF together on Team2buy!`,
-          url: window.location.href
+          url: shareUrl,
         })
         .catch(() => {});
     } else {
-      navigator.clipboard.writeText(window.location.href);
+      navigator.clipboard.writeText(shareUrl);
       setShareSuccessToast(true);
       setTimeout(() => setShareSuccessToast(false), 3000);
     }
