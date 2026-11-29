@@ -439,8 +439,7 @@ export default function App() {
 
   const getCustomerInviteFriendsUrl = (product: any) => {
   const remaining = Math.max(0, (product.targetMembers || 10) - (product.currentJoined || 0));
-  const productLink = `https://team2buy-storefront.vercel.app/?deal=${product.id}`;
-
+const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${product.id}`;
   const text =
     `🔥 Group Buy Alert on Team2buy!\n\n` +
     `I just locked a slot for *${product.name}* at ₹${Number(product.teamPrice).toLocaleString('en-IN')}!\n` +
@@ -557,7 +556,7 @@ export default function App() {
   };
 
   const handleShareLink = (product: any) => {
-    const shareUrl = `${window.location.origin}/?deal=${product.id}`;
+   const shareUrl = `${window.location.origin}/api/share?deal=${product.id}`;
     if (navigator.share) {
       navigator
         .share({
