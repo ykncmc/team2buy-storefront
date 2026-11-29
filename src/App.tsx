@@ -464,7 +464,7 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
     setFormError('');
   };
 
-  const handleSubmitReservation = async (e) => {
+ const handleSubmitReservation = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!buyerForm.name.trim()) {
       setFormError('Please enter your full name.');
@@ -496,27 +496,33 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
 
     // 1. Insert order into Supabase 'orders' table
     try {
-      await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
         method: 'POST',
         headers: {
           ...getSupabaseHeaders(),
           'Content-Type': 'application/json',
-          Prefer: 'return=minimal'
+          Prefer: 'return=representation'
         },
         body: JSON.stringify({
           id: generatedOrderId,
           buyer_name: buyerForm.name,
           whatsapp_number: cleanPhone,
           city: buyerForm.city,
-          address: `${buyerForm.address} (PIN: ${buyerForm.pincode})`,
+          address: `${buyerForm.address}${buyerForm.pincode ? ` (PIN: ${buyerForm.pincode})` : ''}`,
+          product_id: String(selectedProduct.id),
           product_name: selectedProduct.name,
           price: selectedProduct.teamPrice,
           quantity: Number(buyerForm.qty) || 1,
           status: 'New Lead'
         })
       });
+
+      if (!response.ok) {
+        const errorDetails = await response.text();
+        console.error('Supabase orders insert failed:', response.status, errorDetails);
+      }
     } catch (err) {
-      console.warn('Orders logged locally (offline mode):', err);
+      console.error('Network error writing order to Supabase:', err);
     }
 
     // 2. Increment joined slots in local state for immediate feedback
