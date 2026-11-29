@@ -270,6 +270,19 @@ export default function App() {
 
   // Live Timer State (in seconds)
   const [timers, setTimers] = useState({});
+// Deep-link auto scroll when opened with ?deal=id
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const dealId = params.get('deal');
+    if (dealId && products.length > 0) {
+      setTimeout(() => {
+        const el = document.getElementById(`product-${dealId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 400);
+    }
+  }, [products]);
 
   // --- 1. FETCH LIVE PRODUCTS & HERO SETTINGS FROM SUPABASE ---
   useEffect(() => {
@@ -424,15 +437,19 @@ export default function App() {
     return `https://api.whatsapp.com/send?phone=91${adminPhone}&text=${encodeURIComponent(message)}`;
   };
 
-  const getCustomerInviteFriendsUrl = (product) => {
-    const remaining = Math.max(0, product.targetMembers - product.currentJoined);
-    const text =
-      `🔥 Group Buy Alert on Team2buy!\n\n` +
-      `I just locked a slot for *${product.name}* at ₹${product.teamPrice.toLocaleString()} (Retail MRP ₹${product.mrp.toLocaleString()} - ${product.discountPercent}% OFF)!\n\n` +
-      `Only *${remaining} spots remaining* to unlock this collective seller price. Join with zero upfront payment: ${window.location.origin}`;
+  const getCustomerInviteFriendsUrl = (product: any) => {
+  const remaining = Math.max(0, (product.targetMembers || 10) - (product.currentJoined || 0));
+  const productLink = `https://team2buy-storefront.vercel.app/?deal=${product.id}`;
 
-    return `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
-  };
+  const text =
+    `🔥 Group Buy Alert on Team2buy!\n\n` +
+    `I just locked a slot for *${product.name}* at ₹${Number(product.teamPrice).toLocaleString('en-IN')}!\n` +
+    `Only *${remaining} spots remaining* to unlock this collective seller price.\n\n` +
+    `Join my team and lock your slot here:\n` +
+    `${productLink}`;
+
+  return `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+};
 
   // --- 5. RESERVATION FLOW & SUPABASE INSERTION ---
   const handleOpenJoinModal = (product) => {
@@ -765,6 +782,7 @@ export default function App() {
             return (
               <div
                 key={product.id}
+                id={`product-${product.id}`}
                 className="bg-slate-900/90 border border-slate-800 hover:border-slate-700/80 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col group relative"
               >
                 {/* Image Section with Auto-Slider */}
