@@ -660,28 +660,35 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
             </div>
 
             {/* Quick Shopper Actions */}
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => setIsHowItWorksOpen(true)}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-850 hover:bg-slate-800 border border-slate-700 transition-all"
-              >
-                <HelpCircle className="w-4 h-4 text-emerald-400" />
-                <span>How It Works</span>
-              </button>
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <button
+              onClick={() => setIsHowItWorksOpen(true)}
+              className="flex items-center gap-1 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-colors shrink-0"
+            >
+              <HelpCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <span className="hidden xs:inline sm:inline">How It Works</span>
+              <span className="xs:hidden sm:hidden">Guide</span>
+            </button>
 
-              {/* Secure WhatsApp Helpline (No raw digits exposed in text) */}
-              <a
-                href={`https://api.whatsapp.com/send?phone=91${adminPhone}&text=${encodeURIComponent(
-                  'Hello Team2buy! I have a question about the active community buying deals.'
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-all shadow-sm"
-              >
-                <MessageCircle className="w-4 h-4 fill-current" />
-                <span>{brandingSettings.headerHelpBtnText || 'WhatsApp Helpline'}</span>
-              </a>
-            </div>
+            {/* Secure WhatsApp Helpline */}
+            <a
+              href={`https://api.whatsapp.com/send?phone=91${adminPhone}&text=${encodeURIComponent(
+                'Hello Team2buy! I have a question about the active community buying deals.'
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-400 transition-colors shrink-0 whitespace-nowrap"
+            >
+              <MessageCircle className="w-3.5 h-3.5 fill-current shrink-0" />
+              <span>
+                {brandingSettings.headerHelpBtnText || (
+                  <>
+                    WhatsApp<span className="hidden sm:inline"> Helpline</span>
+                  </>
+                )}
+              </span>
+            </a>
+          </div>
           </div>
         </div>
       </header>
