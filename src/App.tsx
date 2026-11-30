@@ -873,11 +873,7 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
                       <span className="text-emerald-400 font-semibold tracking-wide uppercase text-[10px]">
                         {product.category}
                       </span>
-                      <div className="flex items-center gap-1 text-slate-400 text-xs">
-                        <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                        <span className="font-bold text-white">{product.rating}</span>
-                        <span>({product.reviewsCount})</span>
-                      </div>
+
                     </div>
 
                     <h3 className="font-bold text-white text-base group-hover:text-emerald-300 transition-colors line-clamp-2 leading-snug">
