@@ -286,6 +286,34 @@ const [lightboxImage, setLightboxImage] = useState<string | null>(null);
     }
   }, [products]);
 
+  // Handle mobile hardware/gesture back button to close open modals
+  useEffect(() => {
+    const isModalActive = Boolean(lightboxImage || selectedProduct);
+
+    if (isModalActive) {
+      window.history.pushState({ modalOpen: true }, '');
+
+      const handlePopState = () => {
+        setLightboxImage(null);
+        setSelectedProduct(null);
+      };
+
+      window.addEventListener('popstate', handlePopState);
+
+      return () => {
+        window.removeEventListener('popstate', handlePopState);
+      };
+    }
+  }, [lightboxImage, selectedProduct]);
+
+  const handleCloseActiveModal = () => {
+    if (window.history.state?.modalOpen) {
+      window.history.back();
+    } else {
+      setLightboxImage(null);
+      setSelectedProduct(null);
+    }
+  };
   // --- 1. FETCH LIVE PRODUCTS & HERO SETTINGS FROM SUPABASE ---
   useEffect(() => {
     const fetchStorefrontData = async () => {
@@ -957,13 +985,16 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
       {/* Fullscreen Image Lightbox */}
       {lightboxImage && (
         <div
-          onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer"
+          onClick={handleCloseActiveModal}
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer"
         >
-          <div className="relative max-w-lg w-full max-h-[90vh] flex flex-col items-center">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-lg w-full max-h-[90vh] flex flex-col items-center cursor-default"
+          >
             <button
-              onClick={() => setLightboxImage(null)}
-              className="absolute -top-12 right-0 bg-slate-800 text-white px-3 py-1 rounded-full text-xs font-bold border border-slate-600 hover:bg-slate-700"
+              onClick={handleCloseActiveModal}
+              className="absolute -top-12 right-0 bg-slate-800 text-white px-3.5 py-1 rounded-full text-xs font-bold border border-slate-600 hover:bg-slate-700 cursor-pointer"
             >
               ✕ Close
             </button>
@@ -975,7 +1006,6 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
           </div>
         </div>
       )}
-
       {/* 4. MODAL: JOIN DEAL RESERVATION (ZERO UPFRONT PAYMENT) */}
       {selectedProduct && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
@@ -992,8 +1022,7 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
                 </div>
               </div>
               <button
-                onClick={() => setSelectedProduct(null)}
-                className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800"
+onClick={handleCloseActiveModal}                className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800"
               >
                 <X className="w-5 h-5" />
               </button>
