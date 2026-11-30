@@ -613,18 +613,18 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-950">
       {/* 1. PUBLIC CONSUMER HEADER */}
       <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 shadow-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20 gap-2 sm:gap-4">
             {/* Brand Logo */}
-            <div className="flex items-center gap-3 select-none">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-400 to-indigo-500 p-0.5 shadow-emerald-500/20 shadow-lg">
+            <div className="flex items-center gap-2 sm:gap-3 select-none shrink-0">
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-400 to-indigo-500 p-0.5 shadow-emerald-500/20 shadow-lg shrink-0">
                 <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-                  <Users className="w-6 h-6 text-emerald-400" />
+                  <Users className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-400" />
                 </div>
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-2xl font-black tracking-tight text-white font-mono">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <span className="text-xl sm:text-2xl font-black tracking-tight text-white font-mono">
                     Team<span className="text-emerald-400">2</span>buy
                   </span>
                   <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
@@ -637,19 +637,28 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
               </div>
             </div>
 
-            {/* Product Live Search */}
-            <div className="flex-1 max-w-md hidden lg:block">
+            {/* Product Live Search (Desktop / Laptop) */}
+            <div className="flex-1 max-w-md hidden md:block mx-2">
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   placeholder="Search deals (e.g. Headphones, Air Fryer, Pillows)..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700/80 rounded-full pl-10 pr-4 py-2 text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all shadow-inner"
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    if (e.target.value.trim().length > 0) {
+                      const catalog = document.getElementById('catalog-section');
+                      if (catalog) {
+                        catalog.scrollIntoView({ behavior: 'smooth' });
+                      }
+                    }
+                  }}
+                  className="w-full bg-slate-900 border border-slate-700/80 rounded-full pl-10 pr-9 py-2 text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all shadow-inner"
                 />
                 {searchQuery && (
                   <button
+                    type="button"
                     onClick={() => setSearchQuery('')}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
                   >
@@ -659,36 +668,32 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
               </div>
             </div>
 
-            {/* Quick Shopper Actions */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <button
-              onClick={() => setIsHowItWorksOpen(true)}
-              className="flex items-center gap-1 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-colors shrink-0"
-            >
-              <HelpCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span className="hidden xs:inline sm:inline">How It Works</span>
-              <span className="xs:hidden sm:hidden">Guide</span>
-            </button>
+            {/* Quick Shopper Actions (Mobile-Optimized) */}
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsHowItWorksOpen(true)}
+                className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-850 hover:bg-slate-800 border border-slate-700 transition-all shrink-0"
+              >
+                <HelpCircle className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span className="hidden sm:inline">How It Works</span>
+                <span className="sm:hidden">Guide</span>
+              </button>
 
-            {/* Secure WhatsApp Helpline */}
-            <a
-              href={`https://api.whatsapp.com/send?phone=91${adminPhone}&text=${encodeURIComponent(
-                'Hello Team2buy! I have a question about the active community buying deals.'
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-400 transition-colors shrink-0 whitespace-nowrap"
-            >
-              <MessageCircle className="w-3.5 h-3.5 fill-current shrink-0" />
-              <span>
-                {brandingSettings.headerHelpBtnText || (
-                  <>
-                    WhatsApp<span className="hidden sm:inline"> Helpline</span>
-                  </>
-                )}
-              </span>
-            </a>
-          </div>
+              {/* Secure WhatsApp Helpline */}
+              <a
+                href={`https://api.whatsapp.com/send?phone=91${adminPhone}&text=${encodeURIComponent(
+                  'Hello Team2buy! I have a question about the active community buying deals.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 transition-all shadow-sm shrink-0 whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4 fill-current shrink-0" />
+                <span className="hidden sm:inline">{brandingSettings.headerHelpBtnText || 'WhatsApp Helpline'}</span>
+                <span className="sm:hidden">WhatsApp</span>
+              </a>
+            </div>
           </div>
         </div>
       </header>
@@ -789,7 +794,7 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
       </section>
 
       {/* 3. STOREFRONT PRODUCT CATALOG */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+      <main id="catalog-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
         {/* Category Filters Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-800/80 pb-6">
           <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
