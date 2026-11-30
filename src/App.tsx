@@ -167,7 +167,7 @@ function ProductImageCarousel({ images, productName }) {
             <img
               src={imgSrc}
               alt={`${productName} view ${idx + 1}`}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="w-full h-full object-contain bg-slate-950/80 transition-transform duration-700 group-hover:scale-105"
               loading="lazy"
             />
           </div>
@@ -306,6 +306,8 @@ export default function App() {
 
               return {
                 id: item.id,
+                createdAt: item.created_at || new Date().toISOString(),
+durationMinutes: durationMinutes,
                 name: item.title,
                 category: item.category || 'Tech & Audio',
                 images:
@@ -329,15 +331,17 @@ export default function App() {
 
             setProducts(mapped);
 
-            setTimers((prev) => {
-              const nextMap = { ...prev };
-              mapped.forEach((p) => {
-                if (nextMap[p.id] === undefined) {
-                  nextMap[p.id] = p.expiryMinutes * 60;
-                }
-              });
-              return nextMap;
-            });
+            setTimers(() => {
+  const nextMap: Record<string, number> = {};
+  mapped.forEach((p: any) => {
+    const createdTime = p.createdAt ? new Date(p.createdAt).getTime() : Date.now();
+    const durationMs = (p.durationMinutes || 240) * 60 * 1000;
+    const expiryTime = createdTime + durationMs;
+    const remainingSeconds = Math.max(0, Math.floor((expiryTime - Date.now()) / 1000));
+    nextMap[p.id] = remainingSeconds;
+  });
+  return nextMap;
+});
           }
         }
 
@@ -370,23 +374,20 @@ export default function App() {
 
   // --- 2. LIVE COUNTDOWN TIMER TICK ---
   useEffect(() => {
-    const timerInterval = setInterval(() => {
-      setTimers((prev) => {
-        const next = { ...prev };
-        Object.keys(next).forEach((id) => {
-          if (next[id] > 0) {
-            next[id] -= 1;
-          } else {
-            // Loop timer for smooth pilot demo
-            next[id] = 4 * 3600;
-          }
-        });
-        return next;
+  const timerInterval = setInterval(() => {
+    setTimers((prev) => {
+      const next = { ...prev };
+      Object.keys(next).forEach((id) => {
+        if (next[id] > 0) {
+          next[id] -= 1;
+        }
       });
-    }, 1000);
+      return next;
+    });
+  }, 1000);
 
-    return () => clearInterval(timerInterval);
-  }, []);
+  return () => clearInterval(timerInterval);
+}, []);
 
   const formatTime = (totalSeconds) => {
     if (!totalSeconds || totalSeconds <= 0) return '00:00:00';
@@ -806,11 +807,14 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
                   </div>
 
                   {/* Countdown Timer Clock */}
-                  <div className="absolute bottom-3 right-6 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-slate-700 backdrop-blur-md shadow-lg flex items-center gap-1.5 text-xs font-mono font-bold text-white">
-                    <Clock className="w-3.5 h-3.5 text-amber-400" />
-                    <span>{formatTime(timeLeft)}</span>
+                 {/* Countdown Timer Clock */}
+                  <div className={`absolute bottom-3 right-6 px-3 py-1.5 rounded-xl border flex items-center gap-1.5 text-xs font-mono font-semibold ${timeLeft > 0 ? 'bg-slate-900/90 border-slate-700 text-amber-400' : 'bg-red-950/80 border-red-800 text-red-400'}`}>
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>{timeLeft > 0 ? formatTime(timeLeft) : 'EXPIRED'}</span>
                   </div>
                 </div>
+
+                {/* Content Section */}
 
                 {/* Content Section */}
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
@@ -830,7 +834,7 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
                       {product.name}
                     </h3>
 
-                    <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-slate-400 whitespace-pre-line leading-relaxed">
                       {product.description}
                     </p>
                   </div>
@@ -877,12 +881,17 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
 
                   {/* Action Buttons */}
                   <div className="pt-2 flex items-center gap-2">
-                    <button
-                      onClick={() => handleOpenJoinModal(product)}
-                      className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  <button
+                      onClick={() => timeLeft > 0 && handleOpenJoinModal(product)}
+                      disabled={timeLeft <= 0}
+                      className={`flex-1 py-3 px-4 rounded-xl flex items-center justify-center gap-2 font-bold transition-all ${
+                        timeLeft > 0
+                          ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 hover:brightness-110 shadow-lg shadow-emerald-950/40 cursor-pointer'
+                          : 'bg-slate-800 text-slate-500 border border-slate-700/60 cursor-not-allowed opacity-75'
+                      }`}
                     >
                       <ShoppingBag className="w-4 h-4" />
-                      <span>Lock Deal (₹0 Upfront)</span>
+                      <span>{timeLeft > 0 ? 'Lock Deal (₹0 Upfront)' : 'Deal Expired'}</span>
                     </button>
 
                     <button
