@@ -124,8 +124,7 @@ const INITIAL_PRODUCTS = [
 ];
 
 // --- SUB-COMPONENT: MULTI-IMAGE AUTO-SLIDER CAROUSEL ---
-function ProductImageCarousel({ images, productName }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
+function ProductImageCarousel({ images, productName, onImageClick }: { images: string[]; productName: string; onImageClick?: (url: string) => void }) {  const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const validImages = useMemo(() => {
     return Array.isArray(images) && images.length > 0
@@ -167,7 +166,8 @@ function ProductImageCarousel({ images, productName }) {
             <img
               src={imgSrc}
               alt={`${productName} view ${idx + 1}`}
-              className="w-full h-full object-contain bg-slate-950/80 transition-transform duration-700 group-hover:scale-105"
+              onClick={() => onImageClick?.(imgSrc)}
+              className="w-full h-full object-contain bg-slate-950/80 transition-transform duration-700 group-hover:scale-105 cursor-zoom-in"
               loading="lazy"
             />
           </div>
@@ -807,16 +807,17 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
                   </div>
 
                   {/* Clickable Image Container for Large View */}
-                  <div
-                    onClick={() => setLightboxImage(product.images?.[0] || '')}
-                    className="cursor-zoom-in relative"
-                    title="Tap to enlarge"
-                  >
-                    <ProductImageCarousel images={product.images} productName={product.name} />
-                    <span className="absolute bottom-3 left-3 bg-slate-950/70 backdrop-blur-md text-[10px] text-slate-300 px-2 py-0.5 rounded-md border border-slate-700/50">
-                      🔍 Tap to enlarge
-                    </span>
-                  </div>
+                  {/* Clickable Image Container */}
+                <div className="relative">
+                  <ProductImageCarousel
+                    images={product.images}
+                    productName={product.name}
+                    onImageClick={(url) => setLightboxImage(url)}
+                  />
+                  <span className="absolute bottom-3 left-3 bg-slate-950/70 backdrop-blur-md text-[10px] text-slate-300 px-2 py-0.5 rounded-md border border-slate-700/50 pointer-events-none z-10">
+                    🔍 Tap to enlarge
+                  </span>
+                </div>
 
                   {/* Countdown Timer Clock */}
                   <div className={`absolute bottom-3 right-6 px-3 py-1.5 rounded-xl border flex items-center gap-1.5 text-xs font-mono font-semibold ${timeLeft > 0 ? 'bg-slate-900/90 border-slate-700 text-amber-400' : 'bg-red-950/80 border-red-800 text-red-400'}`}>
