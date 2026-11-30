@@ -267,6 +267,8 @@ export default function App() {
   });
   const [formError, setFormError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [expandedDetails, setExpandedDetails] = useState<Record<string, boolean>>({});
+const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
   // Live Timer State (in seconds)
   const [timers, setTimers] = useState({});
@@ -794,27 +796,34 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
               >
                 {/* Image Section with Auto-Slider */}
                 <div className="relative p-3 pb-0">
-                  <ProductImageCarousel images={product.images} productName={product.name} />
-
-                  {/* Badges on Image */}
-                  <div className="absolute top-6 left-6 flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-slate-950/90 text-amber-300 border border-amber-400/40 backdrop-blur-md shadow-md">
+                  {/* Micro Badges (Moved to Corner So Face & Outfit Stay Visible) */}
+                  <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 pointer-events-none">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-950/85 text-amber-300 border border-amber-400/30 backdrop-blur-md shadow-md">
                       {product.badge}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-emerald-500 text-slate-950 shadow-md">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500 text-slate-950 shadow-md">
                       {product.discountPercent}% OFF
                     </span>
                   </div>
 
+                  {/* Clickable Image Container for Large View */}
+                  <div
+                    onClick={() => setLightboxImage(product.images?.[0] || '')}
+                    className="cursor-zoom-in relative"
+                    title="Tap to enlarge"
+                  >
+                    <ProductImageCarousel images={product.images} productName={product.name} />
+                    <span className="absolute bottom-3 left-3 bg-slate-950/70 backdrop-blur-md text-[10px] text-slate-300 px-2 py-0.5 rounded-md border border-slate-700/50">
+                      🔍 Tap to enlarge
+                    </span>
+                  </div>
+
                   {/* Countdown Timer Clock */}
-                 {/* Countdown Timer Clock */}
                   <div className={`absolute bottom-3 right-6 px-3 py-1.5 rounded-xl border flex items-center gap-1.5 text-xs font-mono font-semibold ${timeLeft > 0 ? 'bg-slate-900/90 border-slate-700 text-amber-400' : 'bg-red-950/80 border-red-800 text-red-400'}`}>
                     <Clock className="w-3.5 h-3.5" />
                     <span>{timeLeft > 0 ? formatTime(timeLeft) : 'EXPIRED'}</span>
                   </div>
                 </div>
-
-                {/* Content Section */}
 
                 {/* Content Section */}
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
@@ -834,9 +843,24 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
                       {product.name}
                     </h3>
 
-                    <p className="text-xs text-slate-400 whitespace-pre-line leading-relaxed">
-                      {product.description}
-                    </p>
+                    {/* Collapsible Details & Specs */}
+                    <div>
+                      <p className={`text-xs text-slate-400 leading-relaxed ${expandedDetails[product.id] ? 'whitespace-pre-line mt-2 pt-2 border-t border-slate-800/80' : 'line-clamp-2'}`}>
+                        {product.description}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedDetails((prev) => ({
+                            ...prev,
+                            [product.id]: !prev[product.id],
+                          }))
+                        }
+                        className="mt-1 text-xs text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1"
+                      >
+                        {expandedDetails[product.id] ? 'Hide details ▴' : 'View full details & specs ▾'}
+                      </button>
+                    </div>
                   </div>
 
                   {/* Pricing Display */}
@@ -928,6 +952,28 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
           </div>
         )}
       </main>
+
+      {/* Fullscreen Image Lightbox */}
+      {lightboxImage && (
+        <div
+          onClick={() => setLightboxImage(null)}
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer"
+        >
+          <div className="relative max-w-lg w-full max-h-[90vh] flex flex-col items-center">
+            <button
+              onClick={() => setLightboxImage(null)}
+              className="absolute -top-12 right-0 bg-slate-800 text-white px-3 py-1 rounded-full text-xs font-bold border border-slate-600 hover:bg-slate-700"
+            >
+              ✕ Close
+            </button>
+            <img
+              src={lightboxImage}
+              alt="Product large view"
+              className="w-full h-auto max-h-[85vh] object-contain rounded-2xl shadow-2xl"
+            />
+          </div>
+        </div>
+      )}
 
       {/* 4. MODAL: JOIN DEAL RESERVATION (ZERO UPFRONT PAYMENT) */}
       {selectedProduct && (
