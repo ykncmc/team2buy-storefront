@@ -611,8 +611,8 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-950">
-      {/* 1. PUBLIC CONSUMER HEADER */}
-      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 shadow-xl">
+     {/* 1. PUBLIC CONSUMER HEADER */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 shadow-2xl">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 gap-2 sm:gap-4">
             {/* Brand Logo */}
@@ -646,11 +646,13 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
                   placeholder="Search deals (e.g. Headphones, Air Fryer, Pillows)..."
                   value={searchQuery}
                   onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    if (e.target.value.trim().length > 0) {
+                    const val = e.target.value;
+                    const isFirstLetter = searchQuery.length === 0 && val.length > 0;
+                    setSearchQuery(val);
+                    if (isFirstLetter) {
                       const catalog = document.getElementById('catalog-section');
                       if (catalog) {
-                        catalog.scrollIntoView({ behavior: 'smooth' });
+                        catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
                       }
                     }
                   }}
@@ -698,9 +700,8 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
         </div>
       </header>
 
-      {/* 2. DYNAMIC HERO BANNER (NO EXAGGERATED WHOLESALE CLAIMS) */}
-      <section className="relative overflow-hidden pt-12 pb-16 border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-tr from-emerald-500/10 via-teal-500/10 to-indigo-500/10 blur-3xl pointer-events-none" />
+{/* 2. DYNAMIC HERO BANNER (NO EXAGGERATED WHOLESALE CLAIMS) */}
+      <section className="relative overflow-hidden pt-28 pb-16 border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950">        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-tr from-emerald-500/10 via-teal-500/10 to-indigo-500/10 blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
           {/* Badge Pill */}
@@ -794,8 +795,7 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
       </section>
 
       {/* 3. STOREFRONT PRODUCT CATALOG */}
-      <main id="catalog-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-        {/* Category Filters Bar */}
+<main id="catalog-section" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">        {/* Category Filters Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-800/80 pb-6">
           <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
             {categoriesList.map((cat) => (
