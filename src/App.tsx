@@ -1021,13 +1021,21 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
                       onClick={() => timeLeft > 0 && handleOpenJoinModal(product)}
                       disabled={timeLeft <= 0}
                       className={`flex-1 py-3 px-4 rounded-xl flex items-center justify-center gap-2 font-bold transition-all ${
-                        timeLeft > 0
-                          ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 hover:brightness-110 shadow-lg shadow-emerald-950/40 cursor-pointer'
-                          : 'bg-slate-800 text-slate-500 border border-slate-700/60 cursor-not-allowed opacity-75'
+                        timeLeft <= 0
+                          ? 'bg-slate-800 text-slate-500 border border-slate-700/60 cursor-not-allowed opacity-75'
+                          : product.currentJoined >= product.targetMembers
+                          ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:brightness-110 shadow-lg shadow-emerald-950/40 cursor-pointer'
+                          : 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 hover:brightness-110 shadow-lg shadow-emerald-950/40 cursor-pointer'
                       }`}
                     >
                       <ShoppingBag className="w-4 h-4" />
-                      <span>{timeLeft > 0 ? 'Lock Deal (₹0 Upfront)' : 'Deal Expired'}</span>
+                      <span>
+                        {timeLeft <= 0
+                          ? 'Deal Expired'
+                          : product.currentJoined >= product.targetMembers
+                          ? 'Join Waitlist'
+                          : 'Lock Deal (₹0 Upfront)'}
+                      </span>
                     </button>
 
                     <button
