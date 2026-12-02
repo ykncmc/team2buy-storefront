@@ -439,15 +439,26 @@ durationMinutes: durationMinutes,
   }, [products]);
 
   const filteredProducts = useMemo(() => {
-    return products.filter((p) => {
-      const matchCat = activeCategory === 'All' || p.category === activeCategory;
-      const matchSearch =
-        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.category.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchCat && matchSearch;
-    });
-  }, [products, activeCategory, searchQuery]);
+    return products
+      .filter((p) => {
+        const matchCat = activeCategory === 'All' || p.category === activeCategory;
+        const matchSearch =
+          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.category.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      })
+      .sort((a, b) => {
+        const aExpired = (timers[a.id] ?? 0) <= 0;
+        const bExpired = (timers[b.id] ?? 0) <= 0;
+
+        // Active deals come first, expired deals sink to the bottom
+        if (!aExpired && bExpired) return -1;
+        if (aExpired && !bExpired) return 1;
+
+        return 0;
+      });
+  }, [products, activeCategory, searchQuery, timers]);
 
   // --- 4. WHATSAPP MESSAGE FORMATTING ---
   const getCustomerToAdminWhatsAppUrl = (info) => {
