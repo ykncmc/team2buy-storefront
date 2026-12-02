@@ -219,6 +219,7 @@ function ProductImageCarousel({ images, productName, onImageClick }: { images: s
 // =============================================================
 export default function App() {
 const [products, setProducts] = useState<any[]>([]);
+const [isLoading, setIsLoading] = useState(true); // <-- Add this
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -395,9 +396,11 @@ durationMinutes: durationMinutes,
           // Fallback to local settings
         }
       } catch (err) {
-        console.warn('Using initial pilot catalog:', err);
-      }
-    };
+      console.warn('Error fetching storefront data:', err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
     fetchStorefrontData();
   }, []);
@@ -1013,25 +1016,44 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
           })}
         </div>
 
-        {/* Empty Catalog Notice */}
-        {filteredProducts.length === 0 && (
-          <div className="text-center py-16 bg-slate-900 border border-slate-800 rounded-3xl p-8 space-y-3">
-            <Package className="w-12 h-12 text-slate-600 mx-auto" />
-            <h3 className="text-base font-bold text-white">No active deals found</h3>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto">
-              Try choosing another category or clearing your search term to see current group purchases.
-            </p>
-            <button
-              onClick={() => {
-                setActiveCategory('All');
-                setSearchQuery('');
-              }}
-              className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold"
-            >
-              Reset Filters
-            </button>
-          </div>
-        )}
+        {/* Skeleton Shimmer Loading Grid while Supabase connects */}
+          {isLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[1, 2, 3].map((n) => (
+                <div
+                  key={n}
+                  className="bg-slate-900 border border-slate-800 rounded-3xl p-5 overflow-hidden animate-pulse space-y-4 shadow-xl"
+                >
+                  <div className="w-full h-52 bg-slate-800 rounded-2xl" />
+                  <div className="h-5 bg-slate-800 rounded-md w-3/4" />
+                  <div className="flex gap-3 items-center">
+                    <div className="h-6 bg-slate-800 rounded-md w-24" />
+                    <div className="h-4 bg-slate-800 rounded-md w-16" />
+                  </div>
+                  <div className="h-3 bg-slate-800 rounded-full w-full" />
+                  <div className="h-11 bg-slate-800 rounded-xl w-full" />
+                </div>
+              ))}
+            </div>
+          ) : filteredProducts.length === 0 ? (
+            /* Empty Catalog Notice */
+            <div className="text-center py-16 bg-slate-900 border border-slate-800 rounded-3xl p-8">
+              <Package className="w-12 h-12 text-slate-600 mx-auto mb-3" />
+              <h3 className="text-base font-bold text-white">No active deals found</h3>
+              <p className="text-xs text-slate-400 max-w-sm mx-auto mt-1">
+                Try choosing another category or clearing your search term to see current offers.
+              </p>
+              <button
+                onClick={() => {
+                  setActiveCategory('All');
+                  setSearchQuery('');
+                }}
+                className="mt-4 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-semibold transition-colors"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : null}
       </main>
 
       {/* Fullscreen Image Lightbox */}
