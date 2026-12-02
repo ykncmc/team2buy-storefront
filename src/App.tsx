@@ -571,21 +571,33 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
         console.error('Supabase orders insert failed:', response.status, errorDetails);
       } else {
         // 2. Persist updated joined_slots directly to Supabase 'products' table
-        await fetch(`${SUPABASE_URL}/rest/v1/products?id=eq.${selectedProduct.id}`, {
-          method: 'PATCH',
-          headers: {
-            ...getSupabaseHeaders(),
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            joined_slots: updatedSlots
-          })
-        });
+        try {
+          const patchUrl = `${SUPABASE_URL}/rest/v1/products?id=eq.${encodeURIComponent(selectedProduct.id)}`;
+          const patchRes = await fetch(patchUrl, {
+            method: 'PATCH',
+            headers: {
+              ...getSupabaseHeaders(),
+              'Content-Type': 'application/json',
+              Prefer: 'return=representation'
+            },
+            body: JSON.stringify({
+              joined_slots: updatedSlots
+            })
+          });
+
+          if (!patchRes.ok) {
+            const patchErr = await patchRes.text();
+            console.error('Supabase products PATCH failed:', patchRes.status, patchErr);
+          } else {
+            console.log('Successfully synced slots to Supabase:', updatedSlots);
+          }
+        } catch (patchErr) {
+          console.error('Network error updating product slots:', patchErr);
+        }
       }
     } catch (err) {
       console.error('Network error writing order to Supabase:', err);
     }
-
     // 3. Increment joined slots in local state for immediate feedback
     setProducts((prev) =>
       prev.map((p) =>
