@@ -1118,8 +1118,8 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
       )}
       {/* 4. MODAL: JOIN DEAL RESERVATION (ZERO UPFRONT PAYMENT) */}
       {selectedProduct && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-scaleUp">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-md flex items-start sm:items-center justify-center p-3 sm:p-4 py-8 sm:py-6">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-scaleUp my-auto">
             {/* Modal Header */}
             <div className="p-5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2">
