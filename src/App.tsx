@@ -724,23 +724,28 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
             {heroContent.subheading}
           </p>
 
-          {/* Instant Deals Call-to-Action (Mobile First) */}
-          <div className="pt-1 pb-1">
-            <button
-              type="button"
-              onClick={() => {
-                const catalog = document.getElementById('catalog-section');
-                if (catalog) {
-                  catalog.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-emerald-500/25 active:scale-95 transition-all cursor-pointer group"
-            >
-              <span>Explore Active Deals</span>
-              <span className="w-5 h-5 rounded-full bg-slate-950/20 flex items-center justify-center transition-transform group-hover:translate-y-0.5 font-black text-xs">
-                ↓
-              </span>
-            </button>
+          {/* Instant Deals Call-to-Action (Radar Halo Ping) */}
+          <div className="pt-2 pb-2">
+            <div className="relative inline-flex items-center justify-center">
+              {/* Expanding subtle radar ping ring */}
+              <span className="absolute inset-0 rounded-full bg-emerald-400 opacity-40 animate-ping pointer-events-none" />
+
+              <button
+                type="button"
+                onClick={() => {
+                  const catalog = document.getElementById('catalog-section');
+                  if (catalog) {
+                    catalog.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+                className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-emerald-500/30 active:scale-95 transition-all cursor-pointer group"
+              >
+                <span>Explore Active Deals</span>
+                <span className="w-5 h-5 rounded-full bg-slate-950/20 flex items-center justify-center transition-transform group-hover:translate-y-0.5 font-black text-xs">
+                  ↓
+                </span>
+              </button>
+            </div>
           </div>
 
           {/* Value Steps Row - Sleek & Compact */}
