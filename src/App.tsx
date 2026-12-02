@@ -881,15 +881,11 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
               >
                 {/* Image Section with Auto-Slider */}
                 <div className="relative p-3 pb-0">
-                  {/* Micro Badges (Switches to CLOSED if expired) */}
+                  {/* Micro Badges (Only show badge when deal is active) */}
                   <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 pointer-events-none">
-                    {timeLeft > 0 ? (
+                    {timeLeft > 0 && (
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-950/85 text-amber-300 border border-amber-400/30 backdrop-blur-md shadow-md">
                         {product.badge || 'ACTIVE DEAL'}
-                      </span>
-                    ) : (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-950/85 text-rose-400 border border-rose-500/30 backdrop-blur-md shadow-md">
-                        CLOSED
                       </span>
                     )}
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500 text-slate-950 shadow-md">
