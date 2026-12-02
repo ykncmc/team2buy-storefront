@@ -701,17 +701,18 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
       </header>
 
 {/* 2. DYNAMIC HERO BANNER (NO EXAGGERATED WHOLESALE CLAIMS) */}
-      <section className="relative overflow-hidden pt-28 pb-16 border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950">        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-tr from-emerald-500/10 via-teal-500/10 to-indigo-500/10 blur-3xl pointer-events-none" />
+      <section className="relative overflow-hidden pt-24 sm:pt-28 pb-8 sm:pb-12 border-b border-slate-800/80 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-tr from-emerald-500/10 via-teal-500/10 to-indigo-500/10 blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4 sm:space-y-5">
           {/* Badge Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold tracking-wide uppercase shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] sm:text-xs font-bold tracking-wide uppercase shadow-sm">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{heroContent.badgeText}</span>
           </div>
 
           {/* Main Title & Highlight */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight max-w-4xl mx-auto">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-snug sm:leading-tight max-w-3xl mx-auto">
             {heroContent.mainHeading}{' '}
             <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent">
               {heroContent.highlightHeading}
@@ -719,75 +720,94 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
           </h1>
 
           {/* Subheading */}
-          <p className="text-sm sm:text-base lg:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal">
+          <p className="text-xs sm:text-sm lg:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal">
             {heroContent.subheading}
           </p>
 
-          {/* Value Steps Row */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto pt-4 text-left">
-            <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
-              <span className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center mb-1.5">
+          {/* Instant Deals Call-to-Action (Mobile First) */}
+          <div className="pt-1 pb-1">
+            <button
+              type="button"
+              onClick={() => {
+                const catalog = document.getElementById('catalog-section');
+                if (catalog) {
+                  catalog.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg shadow-emerald-500/25 active:scale-95 transition-all cursor-pointer group"
+            >
+              <span>Explore Active Deals</span>
+              <span className="w-5 h-5 rounded-full bg-slate-950/20 flex items-center justify-center transition-transform group-hover:translate-y-0.5 font-black text-xs">
+                ↓
+              </span>
+            </button>
+          </div>
+
+          {/* Value Steps Row - Sleek & Compact */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 max-w-4xl mx-auto pt-2 text-left">
+            <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
+              <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-md sm:rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-[10px] sm:text-xs flex items-center justify-center mb-1 sm:mb-1.5">
                 1
               </span>
-              <h4 className="text-xs font-bold text-white">Join a Deal</h4>
-              <p className="text-[11px] text-slate-400 mt-0.5">Lock 1 of 10–15 available team slots</p>
+              <h4 className="text-[11px] sm:text-xs font-bold text-white">Join a Deal</h4>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Lock 1 of 10–15 available team slots</p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
-              <span className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center mb-1.5">
+            <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
+              <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-md sm:rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-[10px] sm:text-xs flex items-center justify-center mb-1 sm:mb-1.5">
                 2
               </span>
-              <h4 className="text-xs font-bold text-white">Send WhatsApp Order</h4>
-              <p className="text-[11px] text-slate-400 mt-0.5">Confirmation routes to official team</p>
+              <h4 className="text-[11px] sm:text-xs font-bold text-white">Send WhatsApp Order</h4>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Confirmation routes to official team</p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
-              <span className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center mb-1.5">
+            <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
+              <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-md sm:rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-[10px] sm:text-xs flex items-center justify-center mb-1 sm:mb-1.5">
                 3
               </span>
-              <h4 className="text-xs font-bold text-white">Share to Complete</h4>
-              <p className="text-[11px] text-slate-400 mt-0.5">Invite contacts to close slots faster</p>
+              <h4 className="text-[11px] sm:text-xs font-bold text-white">Share to Complete</h4>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Invite contacts to close slots faster</p>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
-              <span className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center mb-1.5">
+            <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
+              <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-md sm:rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-[10px] sm:text-xs flex items-center justify-center mb-1 sm:mb-1.5">
                 4
               </span>
-              <h4 className="text-xs font-bold text-white">Doorstep Delivery</h4>
-              <p className="text-[11px] text-slate-400 mt-0.5">Shipped with full brand warranty</p>
+              <h4 className="text-[11px] sm:text-xs font-bold text-white">Doorstep Delivery</h4>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Shipped with full brand warranty</p>
             </div>
           </div>
 
           {/* Toggleable Proof Metrics Bar */}
           {heroContent.showStatsBar && (
-            <div className="pt-6 border-t border-slate-800/80 max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-8 text-center">
+            <div className="pt-4 sm:pt-6 border-t border-slate-800/80 max-w-3xl mx-auto flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-center">
               <div>
-                <span className="block text-2xl font-black text-white font-mono">
+                <span className="block text-xl sm:text-2xl font-black text-white font-mono">
                   {heroContent.stat1Value}
                 </span>
-                <span className="text-xs text-slate-400 font-medium">{heroContent.stat1Label}</span>
+                <span className="text-[10px] sm:text-xs text-slate-400 font-medium">{heroContent.stat1Label}</span>
               </div>
               <div className="hidden sm:block h-8 w-px bg-slate-800" />
               <div>
-                <span className="block text-2xl font-black text-emerald-400 font-mono">
+                <span className="block text-xl sm:text-2xl font-black text-emerald-400 font-mono">
                   {heroContent.stat2Value}
                 </span>
-                <span className="text-xs text-slate-400 font-medium">{heroContent.stat2Label}</span>
+                <span className="text-[10px] sm:text-xs text-slate-400 font-medium">{heroContent.stat2Label}</span>
               </div>
               <div className="hidden sm:block h-8 w-px bg-slate-800" />
               <div>
-                <span className="block text-2xl font-black text-indigo-400 font-mono">
+                <span className="block text-xl sm:text-2xl font-black text-indigo-400 font-mono">
                   {heroContent.stat3Value}
                 </span>
-                <span className="text-xs text-slate-400 font-medium">{heroContent.stat3Label}</span>
+                <span className="text-[10px] sm:text-xs text-slate-400 font-medium">{heroContent.stat3Label}</span>
               </div>
             </div>
           )}
 
           {/* Trust Notice Pill */}
-          <div className="pt-2">
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-300 font-medium">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="pt-1">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-[11px] sm:text-xs text-slate-300 font-medium">
+              <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 shrink-0" />
               <span>{heroContent.trustNotice}</span>
             </span>
           </div>
