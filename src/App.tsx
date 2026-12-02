@@ -1241,9 +1241,9 @@ onClick={handleCloseActiveModal}                className="text-slate-400 hover:
               {/* Zero Risk Reassurance */}
               <div className="p-3 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 text-[11px] text-emerald-300 flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>
-                  <strong>Zero Upfront Payment:</strong> No card or UPI required now. Payment is only collected once the group completes and verified seller stock is confirmed!
-                </span>
+               <span>
+                <strong>Order Confirmation:</strong> Submit your details to join the buying team. Our team will contact you to confirm your order and payment.
+              </span>
               </div>
 
               {/* Buttons */}
@@ -1278,7 +1278,17 @@ onClick={handleCloseActiveModal}                className="text-slate-400 hover:
       {/* 5. MODAL: CONFIRMATION SUCCESS & WHATSAPP ROUTING */}
       {isJoinSuccessOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl p-6 text-center space-y-4 animate-scaleUp">
+          <div className="relative bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl p-6 text-center space-y-4 animate-scaleUp">
+            {/* Top-Right Direct Close Icon */}
+            <button
+              type="button"
+              onClick={() => setIsJoinSuccessOpen(false)}
+              className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              aria-label="Close modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
               <CheckCircle2 className="w-8 h-8" />
             </div>
@@ -1328,7 +1338,6 @@ onClick={handleCloseActiveModal}                className="text-slate-400 hover:
           </div>
         </div>
       )}
-
       {/* 6. MODAL: HOW IT WORKS EXPLAINER */}
       {isHowItWorksOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
