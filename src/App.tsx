@@ -218,7 +218,7 @@ function ProductImageCarousel({ images, productName, onImageClick }: { images: s
 // MAIN STANDALONE CUSTOMER STOREFRONT
 // =============================================================
 export default function App() {
-  const [products, setProducts] = useState(INITIAL_PRODUCTS);
+const [products, setProducts] = useState<any[]>([]);
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
