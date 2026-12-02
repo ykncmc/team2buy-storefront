@@ -540,6 +540,10 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
     };
 
     // 1. Insert order into Supabase 'orders' table
+    const orderQty = Number(buyerForm.qty) || 1;
+    const currentSlots = Number(selectedProduct.currentJoined || selectedProduct.joined_slots || 0);
+    const updatedSlots = Math.min(Number(selectedProduct.targetMembers) || 8, currentSlots + orderQty);
+
     try {
       const response = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
         method: 'POST',
@@ -557,7 +561,7 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
           product_id: String(selectedProduct.id),
           product_name: selectedProduct.name,
           price: selectedProduct.teamPrice,
-          quantity: Number(buyerForm.qty) || 1,
+          quantity: orderQty,
           status: 'New Lead'
         })
       });
@@ -565,24 +569,36 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
       if (!response.ok) {
         const errorDetails = await response.text();
         console.error('Supabase orders insert failed:', response.status, errorDetails);
+      } else {
+        // 2. Persist updated joined_slots directly to Supabase 'products' table
+        await fetch(`${SUPABASE_URL}/rest/v1/products?id=eq.${selectedProduct.id}`, {
+          method: 'PATCH',
+          headers: {
+            ...getSupabaseHeaders(),
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            joined_slots: updatedSlots
+          })
+        });
       }
     } catch (err) {
       console.error('Network error writing order to Supabase:', err);
     }
 
-    // 2. Increment joined slots in local state for immediate feedback
+    // 3. Increment joined slots in local state for immediate feedback
     setProducts((prev) =>
       prev.map((p) =>
         p.id === selectedProduct.id
           ? {
               ...p,
-              currentJoined: Math.min(p.targetMembers, p.currentJoined + (Number(buyerForm.qty) || 1))
+              currentJoined: updatedSlots
             }
           : p
       )
     );
 
-    // 3. Save order to localStorage for session tracking
+    // 4. Save order to localStorage for session tracking
     try {
       const existing = JSON.parse(localStorage.getItem('team2buy_local_orders') || '[]');
       existing.unshift({
@@ -593,7 +609,7 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
         address: buyerForm.address,
         productName: selectedProduct.name,
         price: selectedProduct.teamPrice,
-        qty: Number(buyerForm.qty) || 1,
+        qty: orderQty,
         status: 'New Lead',
         timestamp: 'Just now'
       });
