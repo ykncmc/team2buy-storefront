@@ -759,38 +759,38 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
             </div>
           </div>
 
-          {/* Value Steps Row - Sleek & Compact */}
+      {/* Value Steps Row - Sleek & Compact */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 max-w-4xl mx-auto pt-2 text-left">
             <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
               <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-md sm:rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-[10px] sm:text-xs flex items-center justify-center mb-1 sm:mb-1.5">
                 1
               </span>
-              <h4 className="text-[11px] sm:text-xs font-bold text-white">Join a Deal</h4>
-              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Lock 1 of 10–15 available team slots</p>
+              <h4 className="text-[11px] sm:text-xs font-bold text-white">Explore Products</h4>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Discover exciting products and available group deals.</p>
             </div>
 
             <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
               <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-md sm:rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-[10px] sm:text-xs flex items-center justify-center mb-1 sm:mb-1.5">
                 2
               </span>
-              <h4 className="text-[11px] sm:text-xs font-bold text-white">Send WhatsApp Order</h4>
-              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Confirmation routes to official team</p>
+              <h4 className="text-[11px] sm:text-xs font-bold text-white">Join a Buying Team</h4>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Select a deal and submit your details to join the team.</p>
             </div>
 
             <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
               <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-md sm:rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-[10px] sm:text-xs flex items-center justify-center mb-1 sm:mb-1.5">
                 3
               </span>
-              <h4 className="text-[11px] sm:text-xs font-bold text-white">Share to Complete</h4>
-              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Invite contacts to close slots faster</p>
+              <h4 className="text-[11px] sm:text-xs font-bold text-white">Confirm Your Order</h4>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Our team will contact you to confirm availability, pricing and payment.</p>
             </div>
 
             <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm">
               <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-md sm:rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-[10px] sm:text-xs flex items-center justify-center mb-1 sm:mb-1.5">
                 4
               </span>
-              <h4 className="text-[11px] sm:text-xs font-bold text-white">Doorstep Delivery</h4>
-              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Shipped with full brand warranty</p>
+              <h4 className="text-[11px] sm:text-xs font-bold text-white">Get It Delivered</h4>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Your confirmed order will be processed for doorstep delivery.</p>
             </div>
           </div>
 
