@@ -353,8 +353,7 @@ durationMinutes: durationMinutes,
                 targetMembers: Number(item.team_goal) || 12,
                 currentJoined: Number(item.joined_slots) || 1,
                 expiryMinutes: durationMinutes || 180,
-                badge: item.joined_slots >= (item.team_goal || 12) - 1 ? '🔥 Last Spot!' : '⚡ Active Deal',
-                rating: 4.9,
+badge: item.badge || item.badge_text || (item.joined_slots >= (item.team_goal || 12) - 1 ? '🔥 Last Spot!' : '⚡ Active Deal'),                rating: 4.9,
                 reviewsCount: 120,
                 description: item.description || 'Verified seller group deal unlocked through collective demand.'
               };
@@ -916,7 +915,7 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
                   <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 pointer-events-none">
                     {timeLeft > 0 && (
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-950/85 text-amber-300 border border-amber-400/30 backdrop-blur-md shadow-md">
-                        {product.badge || 'ACTIVE DEAL'}
+                        {product.badge || product.badge_text || 'ACTIVE DEAL'}
                       </span>
                     )}
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500 text-slate-950 shadow-md">
@@ -951,7 +950,7 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
 
                     </div>
 
-                    <h3 className="font-bold text-white text-base leading-snug line-clamp-2 min-h-[3rem] group-hover:text-emerald-400 transition-colors">
+                   <h3 className="font-bold text-white text-base leading-snug break-words group-hover:text-emerald-400 transition-colors">
   {product.name}
 </h3>
 
