@@ -327,6 +327,7 @@ const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
         if (prodRes.ok) {
           const cloudData = await prodRes.json();
+          console.log('Product columns from Supabase:', cloudData[0]);
           if (Array.isArray(cloudData) && cloudData.length > 0) {
             const mapped = cloudData.map((item) => {
               const mrp = Number(item.retail_price) || 9999;
@@ -334,7 +335,7 @@ const [lightboxImage, setLightboxImage] = useState<string | null>(null);
               const discountPercent = Math.round(((mrp - teamPrice) / mrp) * 100);
               const durationMinutes =
                 (Number(item.duration_hours) || 4) * 60 + (Number(item.duration_minutes) || 0);
-
+console.log('Product item from Supabase:', item);
               return {
                 id: item.id,
                 createdAt: item.created_at || new Date().toISOString(),
@@ -353,8 +354,7 @@ durationMinutes: durationMinutes,
                 targetMembers: Number(item.team_goal) || 12,
                 currentJoined: Number(item.joined_slots) || 1,
                 expiryMinutes: durationMinutes || 180,
-badge: item.badge || item.badge_text || (item.joined_slots >= (item.team_goal || 12) - 1 ? '🔥 Last Spot!' : '⚡ Active Deal'),                rating: 4.9,
-                reviewsCount: 120,
+badge: item.badge || item.badge_text || item.badge_label || item.status_badge || item.tag || item.deal_badge || (item.joined_slots >= (item.team_goal || 12) - 1 ? '🔥 Last Spot!' : '⚡ Active Deal'),                reviewsCount: 120,
                 description: item.description || 'Verified seller group deal unlocked through collective demand.'
               };
             });
