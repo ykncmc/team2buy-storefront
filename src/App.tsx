@@ -951,9 +951,9 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
 
                     </div>
 
-                    <h3 className="font-bold text-white text-base group-hover:text-emerald-300 transition-colors line-clamp-2 leading-snug">
-                      {product.name}
-                    </h3>
+                    <h3 className="font-bold text-white text-base leading-snug line-clamp-2 min-h-[3rem] group-hover:text-emerald-400 transition-colors">
+  {product.name}
+</h3>
 
                     {/* Collapsible Details & Specs */}
                     <div>
