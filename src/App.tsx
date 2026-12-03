@@ -237,7 +237,27 @@ const [products, setProducts] = useState<any[]>([]);
 const [isLoading, setIsLoading] = useState(true); // <-- Add this
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+// Floating Categories shortcut state
+  const [showCategoryPill, setShowCategoryPill] = useState(false);
 
+  useEffect(() => {
+    const handleWindowScroll = () => {
+      setShowCategoryPill(window.scrollY > 450);
+    };
+    window.addEventListener('scroll', handleWindowScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleWindowScroll);
+  }, []);
+
+  const scrollToCategories = () => {
+    const section = document.getElementById('category-filter-section');
+    if (section) {
+      const yOffset = -90;
+      const y = section.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
   // Branding, Header & Footer State (synchronized from Supabase & localStorage)
   const [brandingSettings, setBrandingSettings] = useState(() => {
     const saved = localStorage.getItem('team2buy_site_branding');
@@ -878,8 +898,7 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
       {/* 3. STOREFRONT PRODUCT CATALOG */}
 <main id="catalog-section" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">        {/* Category Filters Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-800/80 pb-6">
-          <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
-            {categoriesList.map((cat) => (
+<div id="category-filter-section" className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 scrollbar-none">            {categoriesList.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
@@ -1475,6 +1494,17 @@ onClick={handleCloseActiveModal}                className="text-slate-400 hover:
           </div>
         </div>
       </footer>
+      {/* Floating Category Jump Button */}
+      {showCategoryPill && (
+        <button
+          onClick={scrollToCategories}
+          className="fixed bottom-6 right-5 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900/95 border border-emerald-500/50 text-emerald-400 text-xs font-bold tracking-wide shadow-2xl backdrop-blur-md hover:bg-slate-800 hover:border-emerald-400 active:scale-95 transition-all duration-200"
+          aria-label="Scroll to categories"
+        >
+          <span className="text-sm">↑</span>
+          <span>Categories</span>
+        </button>
+      )}
     </div>
   );
 }
