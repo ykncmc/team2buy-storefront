@@ -213,7 +213,22 @@ function ProductImageCarousel({ images, productName, onImageClick }: { images: s
     </div>
   );
 }
+const getBadgeWithIcon = (badgeText?: string) => {
+  if (!badgeText) return '⚡ ACTIVE DEAL';
+  const clean = badgeText.trim();
 
+  if (/^[\p{Emoji}\u200d]+/u.test(clean)) return clean;
+
+  const lower = clean.toLowerCase();
+  if (lower.includes('filling fast')) return `🔥 ${clean}`;
+  if (lower.includes('ends soon')) return `⚡ ${clean}`;
+  if (lower.includes('almost unlocked')) return `🫂 ${clean}`;
+  if (lower.includes('exclusive deal')) return `💎 ${clean}`;
+  if (lower.includes('1 slot left') || lower.includes('last spot')) return `⚡ ${clean}`;
+  if (lower.includes('active deal')) return `⚡ ${clean}`;
+
+  return `⚡ ${clean}`;
+};
 // =============================================================
 // MAIN STANDALONE CUSTOMER STOREFRONT
 // =============================================================
@@ -914,9 +929,9 @@ const productLink = `https://team2buy-storefront.vercel.app/api/share?deal=${pro
                   {/* Micro Badges (Only show badge when deal is active) */}
                   <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 pointer-events-none">
                     {timeLeft > 0 && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-950/85 text-amber-300 border border-amber-400/30 backdrop-blur-md shadow-md">
-                        {product.badge || product.badge_text || 'ACTIVE DEAL'}
-                      </span>
+                     <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-slate-950/85 text-amber-300 border border-amber-400/30 backdrop-blur-md shadow-md flex items-center gap-1">
+  {getBadgeWithIcon(product.badge)}
+</span>
                     )}
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500 text-slate-950 shadow-md">
                       {product.discountPercent}% OFF
